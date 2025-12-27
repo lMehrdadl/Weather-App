@@ -1,0 +1,282 @@
+:root {
+    --color-primary: #4d0de5;
+    --color-secondary: #7da1f7;
+    --color-warning: #fae362;
+    --color-error: #f75e4b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    max-width: 1200px;
+    margin: auto;
+}
+
+#search {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 250px;
+    border-radius: 0 0 40px 40px;
+    background: linear-gradient(13deg, 
+    var(--color-primary)) 47%, 
+    var(--color-secondary) 100%;
+    box-shadow: var(--color-secondary) 0px 20px 100px 0px;
+    z-index: 10;
+}
+
+#location {
+    width: 45px;
+    margin-right: 10px;
+}
+
+#search input {
+    width: 300px;
+    height: 35px;
+    border: none;
+    padding: 10px;
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    border-radius: 10px 0 0 10px;
+}
+
+#search input:focus {
+    outline: none;
+}
+
+#search button {
+    border: none;
+    background-color: var(--color-warning);
+    height: 35px;
+    padding: 10px;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.1s ease-in;
+}
+
+#search button:hover {
+    color: var(--color-primary);
+}
+
+
+#showWeather {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto;
+    padding: 30px;
+    border-radius: 20px;
+    background-color: #fff;
+    width: 33%;
+    height: 190px;
+    z-index: 11;
+    position: relative;
+    top: -60px;
+    right: -10px;
+    box-shadow: 0px 0px 50px -4px #4F4F4F;
+}
+
+#showWeather h3{
+    color: var(--color-primary);
+    font-size: 1.6rem;
+}
+
+#weatherInfo{
+    margin-top: 5px;
+    font-size: 1rem;
+    width: 200px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#moreInfo {
+    margin-top: 15px;
+    width: 300px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#condition ,#humidity span, #windSpeed span{
+    color: rgb(95, 95, 95);
+}
+
+#showForecast {
+    display: flex;
+    justify-content: space-between;;
+}
+
+#weatherInfo img, .forecast img {
+    filter: drop-shadow(5px 5px 8px #696969);
+}
+
+.forecast {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 20px;
+    padding: 10px;
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+    box-shadow: 0px 0px 50px -4px #4F4F4F;
+}
+
+.forecast h3 {
+    color: var(--color-primary);
+    margin-bottom: 20px;
+    margin-top: 10px;
+}
+
+.forecast p:last-child {
+    margin-top: 20px;
+    color: #696969;
+}
+
+#modal {
+    background-color: rgba(128, 128, 128, 0.7);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+}
+
+#modal > div {
+    background-color: #fff;
+    width: 500px;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+#modal span {
+    background-color: var(--color-error);
+    color: #fff;
+    font-weight: 900;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.1s ease-in;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+#modal p {
+    margin-top: 40px;
+    color: var(--color-error);
+}
+
+.loader {
+    width: 100px;
+    height: 100px;
+    border: 7px solid var(--color-primary);
+    border-bottom-color: transparent;
+    border-top-color: transparent;
+    border-radius: 50%;
+    display: inline-block;
+    animation: rotation 0.8s linear infinite;
+}
+
+@keyframes rotation {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 1200px) {
+   #search {
+    width: 80vw;
+    margin: 0 auto;
+   }
+}
+
+@media (max-width: 1000px) {
+    #showWeather h3{
+    font-size: 1.5rem;
+    }
+    #weatherInfo{
+    font-size: 0.9rem;
+    }
+    #moreInfo {
+    font-size: 0.9rem;
+    width: 250px;
+    }
+    #showForecast {
+        flex-wrap: wrap;
+        margin: auto;
+    }
+}
+
+@media (max-width: 800px) {
+    #showWeather h3{
+    font-size: 1rem;
+    }
+    #weatherInfo{
+    font-size: 0.8rem;
+    margin-top: 5px;
+    width: 140px;
+    }
+    #moreInfo {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    flex-direction: column;
+    }
+    #search input {
+        width: 150px;
+    }
+    #humidity {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 500px) {
+    #weatherInfo img{
+    display: inline-block;
+    width: 40px;
+    margin-bottom: 10px;
+    }
+    #humidity {
+        display: none;
+    }
+    #windSpeed {
+        display: none;
+    }
+    #weatherInfo{
+    font-size: 0.8rem;
+    flex-direction: column;
+    }
+    #country {
+        display: none;
+    }
+    #condition {
+        margin-bottom: 20px;
+    }
+    .forecast{
+        width: 90vw;
+    }
+    #showForecast {
+        flex-wrap: wrap;
+        margin: auto;
+        justify-content: center;
+    }
+    #search img {
+        width: 30px;
+    }
+    #search input{
+        width: 40%;
+    }
+}
